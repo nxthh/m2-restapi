@@ -1,6 +1,7 @@
 package kh.edu.istad.restapi.service;
 
-import kh.edu.istad.restapi.model.User;
+import kh.edu.istad.restapi.dto.UserResponse;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.UUID;
@@ -9,11 +10,13 @@ public interface UserService {
 
     // LOGIC HERE
 
-    List<User> getAll();
+    Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize);
 
-    User getById(UUID id);
+    List<UserResponse> getAll();
 
-    User create(User user);
+    UserResponse getById(UUID id);
 
-    void deleteById(UUID id);
+//    User create(User user);
+//
+//    void deleteById(UUID id);
 }
