@@ -1,5 +1,6 @@
 package kh.edu.istad.restapi.service;
 
+import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import org.springframework.data.domain.Page;
 
@@ -17,6 +18,7 @@ public interface UserService {
     UserResponse getById(UUID id);
 
 //    User create(User user);
-//
+    UserResponse create(UserCreateRequest userCreateRequest);
+
 //    void deleteById(UUID id);
 }

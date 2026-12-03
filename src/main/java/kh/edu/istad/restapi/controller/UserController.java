@@ -1,5 +1,6 @@
 package kh.edu.istad.restapi.controller;
 
+import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.repository.UserRepository;
@@ -18,6 +19,12 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public UserResponse create(@RequestBody UserCreateRequest userCreateRequest) {
+        return userService.create(userCreateRequest);
+    }
 
     @GetMapping("/paging")
     public Page<UserResponse> getAllWithPaging(

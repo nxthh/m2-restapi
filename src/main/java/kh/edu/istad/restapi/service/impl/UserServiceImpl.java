@@ -1,7 +1,9 @@
 package kh.edu.istad.restapi.service.impl;
 
+import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
 import kh.edu.istad.restapi.mapper.UserMapper;
+import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.repository.UserRepository;
 import kh.edu.istad.restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +40,23 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponse getById(UUID id) {
         return userRepository.findById(id).map(userMapper::mapUserToUserResponse).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found."));
+    }
+
+    @Override
+    public UserResponse create(UserCreateRequest userCreateRequest) {
+//        validate username
+
+//        validate password
+
+//        transfer or map dto to entity
+            User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
+            user.setIsActive(true);
+
+//        save into database
+        User savedUser = userRepository.save(user);
+
+//        response as DTO
+        return userMapper.mapUserToUserResponse(savedUser);
     }
 
 //    @Override
