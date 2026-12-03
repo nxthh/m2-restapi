@@ -2,8 +2,7 @@ package kh.edu.istad.restapi.controller;
 
 import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
-import kh.edu.istad.restapi.model.User;
-import kh.edu.istad.restapi.repository.UserRepository;
+import kh.edu.istad.restapi.dto.UserUpdateRequest;
 import kh.edu.istad.restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -20,6 +19,17 @@ public class UserController {
 
     private final UserService userService;
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable UUID id) {
+        userService.deleteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public UserResponse updateById(@PathVariable UUID id, @RequestBody UserUpdateRequest userUpdateRequest) {
+        return userService.updateById(id, userUpdateRequest);
+    }
+
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public UserResponse create(@RequestBody UserCreateRequest userCreateRequest) {
@@ -27,15 +37,12 @@ public class UserController {
     }
 
     @GetMapping("/paging")
-    public Page<UserResponse> getAllWithPaging(
-            @RequestParam(required = false, defaultValue = "0") int pageNumber,
-            @RequestParam(required = false, defaultValue = "25") int pageSize
-    ) {
+    public Page<UserResponse> getAllWithPaging(@RequestParam(required = false, defaultValue = "0") int pageNumber, @RequestParam(required = false, defaultValue = "25") int pageSize) {
         return userService.getAllWithPaging(pageNumber, pageSize);
     }
 
     @GetMapping
-    public List<UserResponse> getAll(){
+    public List<UserResponse> getAll() {
         return userService.getAll();
     }
 

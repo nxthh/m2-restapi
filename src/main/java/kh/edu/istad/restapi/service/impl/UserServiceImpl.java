@@ -2,6 +2,7 @@ package kh.edu.istad.restapi.service.impl;
 
 import kh.edu.istad.restapi.dto.UserCreateRequest;
 import kh.edu.istad.restapi.dto.UserResponse;
+import kh.edu.istad.restapi.dto.UserUpdateRequest;
 import kh.edu.istad.restapi.mapper.UserMapper;
 import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.repository.UserRepository;
@@ -59,13 +60,27 @@ public class UserServiceImpl implements UserService {
         return userMapper.mapUserToUserResponse(savedUser);
     }
 
-//    @Override
-//    public User create(User user) {
-//        return null;
-//    }
-//
-//    @Override
-//    public void deleteById(UUID id) {
+    @Override
+    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest) {
+//        validate user ID
+        User updateUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found."));
 
-//    }
+//        transfer or map dto to entity (load from database)
+        updateUser.setName(userUpdateRequest.name());
+        updateUser.setIsActive(userUpdateRequest.isActive());
+
+        User updatedUser = userRepository.save(updateUser);
+
+        return userMapper.mapUserToUserResponse(updatedUser);
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+//        validate user ID
+        User deleteUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found."));
+
+        userRepository.delete(deleteUser);
+    }
 }
