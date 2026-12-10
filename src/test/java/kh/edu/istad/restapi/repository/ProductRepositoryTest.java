@@ -4,6 +4,7 @@ import kh.edu.istad.restapi.model.Product;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class ProductRepositoryTest {
         );
 
         products.forEach(product -> {
-            IO.println("Product found: " + product.getId());
+            IO.println("Product found: " + product.getId() + " - " + product.getName()  );
         });
     }
 }
